@@ -68,12 +68,12 @@ After fixes, run the critics again in new contexts on the revised document. Give
 
 ## Calibration
 
-When Lucas provides a decision letter or referee report for a paper the lab wrote or reviewed, add its comments to the Anchors section of `conventions/critic-calibration.md`:
+Anchors are kept in the private skills repository at `~/github/claude_skills/calibration/critic-anchors.md`. When Lucas provides a decision letter or referee report for a paper the lab wrote, or a review he wrote, add its comments there:
 
-1. Extract each referee comment with the passage it refers to.
+1. Paraphrase each referee comment in one or two sentences and note who raised it. Leave out names.
 2. Ask Lucas for the severity and what resolved it. Do not infer either.
-3. Remove coauthor names, journal correspondence and anything unpublished that identifies a collaborator's work, because the framework repository is public.
-4. Append the example and show Lucas the diff before committing.
+3. For a paper he reviewed, use only his own report, not the other referees' comments.
+4. Show Lucas the diff before committing. Never copy an anchor into this repository, which is public.
 
 If the critics were run on the same paper before it was submitted, compare their upheld objections with what the referees raised and report which real comments the critics missed. Missed comments are the most useful calibration there is.
 

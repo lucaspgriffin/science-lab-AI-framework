@@ -39,9 +39,11 @@ These are recurring fatal patterns in the lab's field. Each names what the criti
 
 ## Anchors
 
-Scored examples keep the critic consistent from run to run. Each example is a short passage, the objection a real referee raised, the severity, and what resolved it.
+Scored examples keep the critic consistent from run to run. Each example is a real referee comment on one of the lab's papers, the severity Lucas assigns it, and what resolved it.
 
-This section starts empty on purpose. Examples must come from real reviews the lab has received or written, never from invented ones. Add them with the `adversarial-review` workflow, which asks for a decision letter and files each referee comment here with its outcome. Aim for three examples at each level before trusting the critic's severity without a second look.
+Anchors live in the private skills repository at `~/github/claude_skills/calibration/critic-anchors.md`, never here, because this repository is public and referee reports are confidential. Load that file with this one when it exists. Use only entries that carry both a severity and a resolution. Entries without them are candidates waiting for Lucas.
+
+Examples come from real reviews the lab has received or written, never from invented ones. Aim for three at each level before trusting the critic's severity without a second look.
 
 ## Review record
 
