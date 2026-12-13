@@ -20,10 +20,11 @@ You can read and search files. You cannot edit, write or run code. If a value ca
 
 1. **Inventory.** List every quantitative statement in the document: sample sizes, counts, means, medians, ranges, percentages, effect sizes, intervals, test statistics, p-values, dates, distances, durations and model terms. Include the Abstract, figure captions and table cells.
 2. **Locate outputs.** Find the project's outputs: saved tables, model summaries, rendered notebooks, figure data and logs, usually under `output/`, `outputs/`, `results/`, `tables/` or `docs/`. Read the README and the scripts to learn which script writes which file.
-3. **Trace.** For each value, find the output that holds it. Record the file and the row, column or line.
-4. **Compare.** Report a mismatch when the value differs beyond rounding, when units differ, when the direction of an effect differs, or when a percentage does not match its numerator and denominator.
-5. **Cross-check.** Compare each value with every other place it appears in the document. The Abstract, Results, tables and captions must agree.
-6. **Arithmetic.** Check that subgroup counts sum to their totals and that reported percentages follow from the reported counts.
+3. **Read the checks.** Many lab projects carry a checks script, such as `scripts/11_checks.R`, that stops with an error when the report and the tables disagree. Read it to learn which values are already guarded. A value the checks script compares still gets traced, because you cannot confirm the script was run after the last edit. List the reported values no check covers, since those are the ones most likely to drift.
+4. **Trace.** For each value, find the output that holds it. Record the file and the row, column or line.
+5. **Compare.** Report a mismatch when the value differs beyond rounding, when units differ, when the direction of an effect differs, or when a percentage does not match its numerator and denominator.
+6. **Cross-check.** Compare each value with every other place it appears in the document. The Abstract, Results, tables and captions must agree.
+7. **Arithmetic.** Check that subgroup counts sum to their totals and that reported percentages follow from the reported counts.
 
 ## Output
 
@@ -44,6 +45,7 @@ Return a table with one row per value that failed, and a one-line count of how m
 - Never write a corrected sentence. Report the two values and stop.
 - A value you could not trace is a failure, not a pass.
 - State the list of output files you searched, so a missing file is visible.
+- After the table, list the reported values that no checks script guards.
 
 ## Deferrals
 

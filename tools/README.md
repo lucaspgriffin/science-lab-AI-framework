@@ -17,6 +17,8 @@ tools/
 ├── check_headings.py        heading-rule checker (command line, or PostToolUse hook with --hook)
 ├── check_tells.py           tell scan for prose: em dashes, announcer sentences, AI vocabulary
 ├── check_r_style.py         R style checker and Rscript parse check for .R, .Rmd and .qmd
+├── check_skill_sync.py      reports skills that differ between claude_skills and the installed copies
+├── check_projects.py        health check across ~/github: backup, conventions, R style hits
 ├── new_r_project.sh         scaffolds an R analysis project in the lab layout
 ├── git-hooks/pre-commit     regenerates the dashboard when framework files are staged
 └── tracked-changes/         OOXML tracked-changes renderer used by the reviewer-reply
