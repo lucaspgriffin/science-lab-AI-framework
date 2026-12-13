@@ -8,6 +8,7 @@ Checks on the framework itself. Skills, agents, conventions and hooks are instru
 |---|---|---|---|
 | Framework | `python3 tests/run.py` | Python 3 | broken file references, malformed skills and agents, hooks and checkers that misbehave |
 | Sync | `python3 tools/check_skill_sync.py` | Python 3 | skills that differ between `~/github/claude_skills/` and the installed copies |
+| Projects | `python3 tools/check_projects.py` | Python 3, git | project folders that are not backed up, lack a README or manifest, or break the R style rules |
 | Behaviour | `python3 tests/evals/run_evals.py` | `claude`, logged in | a critic that misses planted errors, polishing that adds length, headings that break the rule |
 
 Run the framework layer after every change. GitHub runs it on every push and pull request. Run the behaviour layer after changing an agent or a writing rule, and after a new model is released.

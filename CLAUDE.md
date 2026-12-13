@@ -169,6 +169,7 @@ python3 tests/run.py
 - It checks that every file a skill, agent or convention names exists, that no skill loads a template when the lab file exists, that skills and agents are well formed and listed here, that the review agents cannot edit, and that each hook and checker behaves as described on real payloads.
 - GitHub runs the same suite on every push and pull request through `.github/workflows/tests.yml`.
 - `python3 tools/check_skill_sync.py` compares the skills in `~/github/claude_skills/` with the copies Claude Code loads, and reports any that have drifted apart.
+- `python3 tools/check_projects.py` reports on every project under `~/github`: work that is not backed up, missing READMEs and raw-data manifests, and R style hits split into files changed since the checker was added and older files. It only reads. Its report names private projects, so write it outside this repository, for example with `--out ~/.claude/griffin-lab/project-health.md`.
 - `tests/evals/` holds behaviour checks that need a model, run with `python3 tests/evals/run_evals.py`. See `tests/README.md`.
 
 ## Hooks
