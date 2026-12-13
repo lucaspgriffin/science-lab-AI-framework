@@ -97,7 +97,9 @@ def style(folder, state, rule_date):
         changed = git(folder, "log", f"--since={rule_date}", "--name-only", "--format=")
         committed = {line for line in (changed or "").splitlines() if line}
         status = git(folder, "status", "--porcelain") or ""
-        uncommitted = {line[3:].strip().strip('"') for line in status.splitlines()}
+        # Each line is a one or two letter state, then the path; a rename shows "old -> new".
+        uncommitted = {line.split(None, 1)[-1].split(" -> ")[-1].strip().strip('"')
+                       for line in status.splitlines() if line.strip()}
     new, backlog = [], collections.Counter()
     for path in files:
         try:
