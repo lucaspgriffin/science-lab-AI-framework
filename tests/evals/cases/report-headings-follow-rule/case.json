@@ -1,0 +1,9 @@
+{
+  "about": "Headings are short topic labels, never questions, sentences or findings.",
+  "graders": [
+    {"type": "checker", "tool": "check_headings.py", "label": "passes the heading scan"},
+    {"type": "checker", "tool": "check_tells.py", "label": "passes the tell scan"},
+    {"type": "present", "pattern": "^#+ ", "label": "uses headings"},
+    {"type": "max_words", "limit": 260, "label": "stays short"}
+  ]
+}

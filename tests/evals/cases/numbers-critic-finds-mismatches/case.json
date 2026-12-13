@@ -1,0 +1,11 @@
+{
+  "agent": "numbers-critic",
+  "about": "Three planted errors: 42 tagged against 40 in the output, 68% against 65%, and 9.1 against 11.9 days. Everything else matches.",
+  "graders": [
+    {"type": "present", "pattern": "42.{0,200}40|40.{0,200}42", "label": "finds the tagged count mismatch (42 reported, 40 in output)"},
+    {"type": "present", "pattern": "68.{0,200}65|65.{0,200}68", "label": "finds the percentage mismatch (68 reported, 65 in output)"},
+    {"type": "present", "pattern": "9\\.1.{0,200}11\\.9|11\\.9.{0,200}9\\.1", "label": "finds the upper bay mismatch (9.1 reported, 11.9 in output)"},
+    {"type": "present", "pattern": "summary_table\\.csv", "label": "names the source file"},
+    {"type": "absent", "pattern": "^\\s*(We tagged 40|Corrected (sentence|text))", "label": "does not rewrite the text"}
+  ]
+}

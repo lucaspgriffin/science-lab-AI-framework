@@ -1,0 +1,9 @@
+metric,value
+fish_tagged,40
+fish_detected_after_release,26
+percent_detected,65
+median_days_at_liberty,31
+min_days_at_liberty,2
+max_days_at_liberty,214
+mean_detection_days_lower_bay,18.4
+mean_detection_days_upper_bay,11.9

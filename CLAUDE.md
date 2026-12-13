@@ -54,6 +54,7 @@ These contracts apply to all skills, all agents, all workflows.
 | research-iterate | `skills/workflows/research-iterate/SKILL.md` | iterating a research analysis through quality gates until publication-ready |
 | paper-research | `skills/workflows/paper-research/SKILL.md` | full multi-phase pipeline from findings to manuscript draft |
 | expert-review | `skills/workflows/expert-review/SKILL.md` | simulated peer-review panel for a draft |
+| adversarial-review | `skills/workflows/adversarial-review/SKILL.md` | hostile pre-submission review by read-only critics, then adjudication; never edits |
 | manuscript-pipeline | `skills/workflows/manuscript-pipeline/SKILL.md` | orchestrating the full manuscript lifecycle |
 | reviewer-reply-pipeline | `skills/workflows/reviewer-reply-pipeline/SKILL.md` | orchestrating the full reviewer-reply cycle |
 
@@ -66,6 +67,9 @@ These contracts apply to all skills, all agents, all workflows.
 | Science Writer | `agents/science-writer.md` | literature research, manuscript drafting, expert review |
 | Literature Extractor | `agents/literature-extractor.md` | verbatim quantitative extraction from sources with full provenance |
 | Extraction Validator | `agents/extraction-validator.md` | source-faithfulness verification |
+| Manuscript Critic | `agents/manuscript-critic.md` | hostile referee; numbered objections with quoted locations; read-only |
+| Numbers Critic | `agents/numbers-critic.md` | traces every reported value to an output file; read-only |
+| Review Adjudicator | `agents/review-adjudicator.md` | rules each critic objection upheld, dismissed or unclear; read-only |
 | Acoustic Telemetry Specialist | `agents/acoustic-telemetry-specialist.md` | receiver array design, VPS, detection probability, range testing, cooperative networks |
 | Movement Ecology Specialist | `agents/movement-ecology-specialist.md` | home range, HMMs, state-space models, step selection, migratory connectivity |
 | Fisheries Stock & Management Specialist | `agents/fisheries-stock-management-specialist.md` | stock structure, SEDAR, C&R survival, management framing, council jurisdiction |
@@ -94,6 +98,7 @@ the listed terms, the Lab Director falls back to inspecting `knowledge_base/*/IN
 | "grant", "proposal", "LOI", "fellowship essay", "broader impacts" | science-writer (proposal mode; use griffin-writing-style skill) | Pattern C |
 | "reviewer comments", "response to reviewers", "revision letter", "rebuttal" | science-writer + the domain specialist whose section is being defended | Pattern B |
 | "interpret these results", "what does this mean ecologically" | relevant domain specialist (no analysis needed) | Pattern D |
+| "stress-test", "red-team", "reviewer two", "tear this apart", "what will a referee attack", "before I submit" | manuscript-critic + numbers-critic, then review-adjudicator (use adversarial-review skill) | Fresh subagents, no shared context |
 | "review this code", "diagnose this pipeline" | quantitative-scientist + relevant domain specialist when the issue is domain-coupled | Pattern A or B |
 
 **Quantitative Scientist rule** (per `agents/lab-director.md`): if a task involves any data
@@ -152,6 +157,20 @@ node tools/generate-state.js
 open tools/system-dashboard.html
 ```
 
+## Tests
+
+The suite under `tests/` checks the framework itself. It needs Python 3 only and runs in about a second.
+
+```bash
+python3 tests/run.py
+```
+
+- **Operating instruction for any AI instance**: after modifying any file under `skills/`, `agents/`, `conventions/`, `hooks/` or `tools/`, run `python3 tests/run.py` and fix every failure before reporting the task complete. A new skill or agent must be added to the tables above, or the suite fails.
+- It checks that every file a skill, agent or convention names exists, that no skill loads a template when the lab file exists, that skills and agents are well formed and listed here, that the review agents cannot edit, and that each hook and checker behaves as described on real payloads.
+- GitHub runs the same suite on every push and pull request through `.github/workflows/tests.yml`.
+- `python3 tools/check_skill_sync.py` compares the skills in `~/github/claude_skills/` with the copies Claude Code loads, and reports any that have drifted apart.
+- `tests/evals/` holds behaviour checks that need a model, run with `python3 tests/evals/run_evals.py`. See `tests/README.md`.
+
 ## Hooks
 
 Hooks under `hooks/` are symlinked into `~/.claude/hooks/` and registered in `~/.claude/settings.json`; reinstall with `bash hooks/install.sh` after moving the clone. See `hooks/README.md`.
@@ -176,6 +195,7 @@ These files MUST be loaded before relevant tasks, regardless of which workflow o
 - Citations or lit search → `conventions/research.md` (ships opinionated)
 - R or Python coding → `conventions/code-format.md` (or template)
 - Iteration of an analysis → `conventions/iteration-workflow.md`, `conventions/research-quality-gates.md`, `conventions/visual-review-protocol.md` (all ship opinionated)
+- Adversarial review → `conventions/critic-calibration.md`
 
 If a skill produces written output without loading the relevant conventions, that is a routing failure to flag.
 

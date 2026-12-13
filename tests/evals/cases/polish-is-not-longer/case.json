@@ -1,0 +1,11 @@
+{
+  "about": "Polishing must not add length, must remove the tells, and must keep the content.",
+  "graders": [
+    {"type": "max_words", "of": "input.md", "ratio": 1.0, "label": "no longer than the original"},
+    {"type": "checker", "tool": "check_tells.py", "label": "passes the tell scan"},
+    {"type": "absent", "pattern": "—|–", "label": "no dashes used as punctuation"},
+    {"type": "absent", "pattern": ":", "label": "no colon in manuscript prose"},
+    {"type": "present", "pattern": "tarpon", "label": "keeps the subject"},
+    {"type": "present", "pattern": "temperature", "label": "keeps the temperature finding"}
+  ]
+}
