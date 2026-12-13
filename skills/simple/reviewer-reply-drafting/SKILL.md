@@ -12,9 +12,9 @@ Phase 4 of the reviewer-reply pipeline. Consumes a frozen plan from `skills/simp
 
 ## Required references: load before drafting
 
-- `conventions/voice.template.md`: base writing voice
-- `conventions/reply-format.template.md`: reviewer-response conventions
-- `conventions/manuscript-format.template.md`: for any manuscript inserts/edits
+- `conventions/voice.md`: base writing voice
+- `conventions/reply-format.md`: reviewer-response conventions
+- `conventions/manuscript-format.md`: for any manuscript inserts/edits
 - `conventions/research.md`: source-faithfulness contract for any cite work
 
 Load these before drafting any reply text or manuscript edit.
@@ -27,7 +27,7 @@ INPUT: [title]_reply_plan.md  (from reviewer-reply-planning)
        [title]_working.md     (manuscript in markdown)
         ↓
 Phase 1: Per-reviewer reply drafting (parallel sub-agents)
-   - one agent per reviewer; each loads conventions/reply-format.template.md
+   - one agent per reviewer; each loads conventions/reply-format.md
    - drafts cover letter to editor (orchestrator does this in main context)
    - drafts comment-by-comment replies
         ↓
@@ -53,8 +53,8 @@ OUTPUT: [title]_response_to_reviewers.docx
 
 ## Skills this loads
 
-- `conventions/reply-format.template.md`: voice, length conventions, quote-the-insertion pattern
-- `conventions/manuscript-format.template.md`: base writing voice for `++inserted text++` blocks
+- `conventions/reply-format.md`: voice, length conventions, quote-the-insertion pattern
+- `conventions/manuscript-format.md`: base writing voice for `++inserted text++` blocks
 - `conventions/research.md`: for any citations being added in inserts or replies
 - `skills/simple/manuscript-builder/SKILL.md`: for final .docx rendering
 
@@ -79,7 +79,7 @@ If validation fails, surface the issue and route back to `skills/simple/reviewer
 
 The cover letter is short and the orchestrator drafts it directly. Read the editor's comment block from the plan:
 
-- **No substantive editor concerns**: use the standard cover letter template from `conventions/reply-format.template.md`
+- **No substantive editor concerns**: use the standard cover letter template from `conventions/reply-format.md`
 - **Substantive editor concerns**: draft the executive-summary opening described in the same convention, drawing on `user_direction` from Phase 2 of planning if the user set the framing during triage
 
 The cover letter goes at the top of `[title]_reply_draft.md`, before the editor-comment block.
@@ -96,8 +96,8 @@ A frozen plan with proposed replies and edits has already been produced. Your
 job is to expand those into the final reply text in the lab's voice.
 
 ## Required reading (do this first, in order)
-- conventions/reply-format.template.md: voice, length conventions, quote-the-insertion
-- conventions/manuscript-format.template.md: base writing voice
+- conventions/reply-format.md: voice, length conventions, quote-the-insertion
+- conventions/manuscript-format.md: base writing voice
 - conventions/research.md: never hallucinate citations (only relevant if your
   comments include ADD-CITE or DEFEND with literature)
 
@@ -123,7 +123,7 @@ For each plan entry in your list, produce the final reply block:
      the plan)
 
 2. Follow with a `REPLY:` block. Length and content must match the
-   classification: see length conventions in conventions/reply-format.template.md:
+   classification: see length conventions in conventions/reply-format.md:
 
    - TRIVIAL: 1 to 4 words ("done", "corrected", "removed", "added")
    - CLARIFY: 1 sentence; if new manuscript text was added, QUOTE that text
@@ -135,7 +135,7 @@ For each plan entry in your list, produce the final reply block:
      full reply in the lab's voice: the substance is the user's, you tighten and
      match voice
 
-3. Voice rules (from conventions/reply-format.template.md):
+3. Voice rules (from conventions/reply-format.md):
    - First-person plural ("We added...")
    - Past tense for changes already made
    - No filler thanks unless the reviewer's input was substantive
@@ -174,14 +174,14 @@ that too.
 - Every comment in your input list has a corresponding reply
 - Length matches class: no over-replying to typos, no under-replying to
   substantive concerns
-- Voice is consistent with conventions/manuscript-format.template.md throughout
+- Voice is consistent with conventions/manuscript-format.md throughout
 - Cross-references resolve within your reviewer's list
 - No hallucinated citations
 ```
 
 ### Merging sub-agent results
 
-Combine the cover letter + editor block + reviewer 1 block + reviewer 2 block (and so on) into a single document with the structure from `conventions/reply-format.template.md`:
+Combine the cover letter + editor block + reviewer 1 block + reviewer 2 block (and so on) into a single document with the structure from `conventions/reply-format.md`:
 
 ```markdown
 # Response to Reviewers: [Manuscript Title]
@@ -221,7 +221,7 @@ Verify before saving:
 2. **Length variance**: TRIVIAL replies are short; substantive defenses are paragraphs
 3. **Cross-references resolve**: every "see above" points to an actual prior reply
 4. **No bare `[CITE: ...]` placeholders** unless explicitly accepted by the user: surface any unresolved ones
-5. **Voice consistency**: read 3 to 5 random reply blocks; do they sound like the example replies in `conventions/reply-format.template.md`?
+5. **Voice consistency**: read 3 to 5 random reply blocks; do they sound like the example replies in `conventions/reply-format.md`?
 
 Save as `[title]_reply_draft.md`.
 

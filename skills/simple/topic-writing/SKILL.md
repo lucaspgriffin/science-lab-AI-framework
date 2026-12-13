@@ -13,7 +13,7 @@ A structured skill for researching topics and producing polished written documen
 
 ## Required references: load before drafting
 
-- `conventions/voice.template.md`: core writing voice
+- `conventions/voice.md`: core writing voice
 - `conventions/topic-format.template.md`: synthesis/perspective/policy/blog format conventions
 - `conventions/research.md`: source-faithfulness contract
 - `conventions/supporting/sentence-patterns.md`: sentence-level construction patterns (if available)
@@ -97,7 +97,7 @@ For high-citation documents, organize research by theme: key claims with support
 
 ### Voice
 
-Read `conventions/voice.template.md` for the full voice profile. Core fingerprint applies across all formats:
+Read `conventions/voice.md` for the full voice profile. Core fingerprint applies across all formats:
 
 - **Measured confidence.** Facts decisively; interpretations hedged.
 - **Practical framing.** Gaps are practical problems. Connect to applications.

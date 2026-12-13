@@ -15,10 +15,10 @@ A structured workflow for converting analysis findings into a rich, verified ref
 ## Required references: load before any drafting
 
 Load from `conventions/`:
-- `conventions/voice.template.md`: core writing voice (also covers sentence-level construction patterns)
-- `conventions/manuscript-format.template.md`: section structure, citation density, headings
+- `conventions/voice.md`: core writing voice (also covers sentence-level construction patterns)
+- `conventions/manuscript-format.md`: section structure, citation density, headings
 - `conventions/research.md`: source-faithfulness contract, citation rules
-- `conventions/figure-format.template.md`: when producing figures
+- `conventions/figure-format.md`: when producing figures
 
 Loading these is mandatory before any drafting work. They define the lab's voice, format, and integrity rules.
 
@@ -831,9 +831,9 @@ Each claim must include a confirmed hyperlink (DOI preferred):
 
 This phase governs how the reference document is handed to the drafting layer for manuscript construction. Citation reliability tiers control sentence-level writing decisions. The output is a **markdown manuscript** (.md) with YAML frontmatter, not a Word document. The manuscript stays in markdown throughout all creative and revision phases. Conversion to .docx happens only at the end, via the `manuscript-builder` skill.
 
-> **Writing style:** Before drafting any section, read `conventions/manuscript-format.template.md` and `conventions/voice.template.md` and apply those conventions throughout all drafting prompts and drafted text. All style, tone, voice, and structural preferences defined there take precedence over generic drafting defaults. Include the instruction `Apply writing style from conventions/manuscript-format.template.md and conventions/voice.template.md` in every drafting prompt template below.
+> **Writing style:** Before drafting any section, read `conventions/manuscript-format.md` and `conventions/voice.md` and apply those conventions throughout all drafting prompts and drafted text. All style, tone, voice, and structural preferences defined there take precedence over generic drafting defaults. Include the instruction `Apply writing style from conventions/manuscript-format.md and conventions/voice.md` in every drafting prompt template below.
 
-> **Manuscript format:** The output .md file must follow the structure defined in `conventions/manuscript-format.template.md`. This includes YAML frontmatter with journal profile metadata, standard section organization, and citation handling conventions.
+> **Manuscript format:** The output .md file must follow the structure defined in `conventions/manuscript-format.md`. This includes YAML frontmatter with journal profile metadata, standard section organization, and citation handling conventions.
 
 ---
 
@@ -985,7 +985,7 @@ Use these prompt patterns when handing off to the drafting layer for each manusc
 
 **Introduction, Broad context paragraphs:**
 ```
-Apply writing style from conventions/manuscript-format.template.md and conventions/voice.template.md.
+Apply writing style from conventions/manuscript-format.md and conventions/voice.md.
 
 Using the Background & Context claims from the reference document below, draft 1 to 2 opening paragraphs that establish the BROAD biological/scientific context for a [journal] manuscript.
 
@@ -1012,7 +1012,7 @@ Tier rules:
 
 **Introduction, Narrowing to focal system:**
 ```
-Apply writing style from conventions/manuscript-format.template.md and conventions/voice.template.md.
+Apply writing style from conventions/manuscript-format.md and conventions/voice.md.
 
 Draft 1 paragraph that transitions from the broad context (already written above) to the specific study system or question. Introduce the focal system in the context of the broader themes. This is the bridge between "the field" and "this study."
 
@@ -1026,7 +1026,7 @@ Tier rules: [same as above]
 
 **Introduction, Knowledge gap paragraph:**
 ```
-Apply writing style from conventions/manuscript-format.template.md and conventions/voice.template.md.
+Apply writing style from conventions/manuscript-format.md and conventions/voice.md.
 
 Using the Knowledge Gap claims from the reference document below, draft the paragraph establishing what is unknown and motivating this study. This is the most load-bearing paragraph in the introduction: every claim must be T1 or T2 at minimum. Flag any T3+ claims prominently.
 
@@ -1039,7 +1039,7 @@ Output format: markdown.
 
 **Results, Figure-anchored paragraphs:**
 ```
-Apply writing style from conventions/manuscript-format.template.md and conventions/voice.template.md.
+Apply writing style from conventions/manuscript-format.md and conventions/voice.md.
 
 Draft the Results section for a [journal] manuscript. The Results section is organized around the Figure Plan: each figure or table anchors its own paragraph or subsection.
 
@@ -1067,7 +1067,7 @@ No literature citations in Results: this section reports only the author's own f
 
 **Discussion, Comparators:**
 ```
-Apply writing style from conventions/manuscript-format.template.md and conventions/voice.template.md.
+Apply writing style from conventions/manuscript-format.md and conventions/voice.md.
 
 Using the Comparator Studies from the reference document and the results summary below, draft the discussion section comparing our findings to the existing literature. Where findings agree, state agreement directly. Where findings diverge, frame divergence constructively. Apply tier-appropriate language and HTML comment markers throughout.
 
@@ -1084,7 +1084,7 @@ Results summary: [paste]
 
 **Discussion, Implications:**
 ```
-Apply writing style from conventions/manuscript-format.template.md and conventions/voice.template.md.
+Apply writing style from conventions/manuscript-format.md and conventions/voice.md.
 
 Using the Broader Implications claims from the reference document, draft 1 to 2 paragraphs on the significance of these findings for [translational application / field / mechanistic context]. T2 and T3 sources are acceptable here given the speculative nature of implications sections, but apply appropriate hedging and tier markers.
 
@@ -1125,7 +1125,7 @@ Launch up to 3 section-drafting agents in parallel:
 You are drafting the [SECTION] of an academic manuscript for [journal].
 
 ## Writing Style
-[Paste contents of conventions/manuscript-format.template.md and conventions/voice.template.md]
+[Paste contents of conventions/manuscript-format.md and conventions/voice.md]
 
 ## Section Requirements
 [Paste relevant section from Paper Plan: goals, key moves, approximate length]
@@ -1178,7 +1178,7 @@ If subagent drafting is NOT used, the standard sequential drafting prompts above
 
 ### Manuscript Output Format
 
-The final output is a single .md file following the structure defined in `conventions/manuscript-format.template.md`:
+The final output is a single .md file following the structure defined in `conventions/manuscript-format.md`:
 
 ```markdown
 ---

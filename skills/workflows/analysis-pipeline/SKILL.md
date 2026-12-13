@@ -13,8 +13,8 @@ Lightweight workflow coordinator for the end-to-end analysis lifecycle. Chains t
 ## Required references: load before any work
 
 For code structure and figure/table conventions:
-- `conventions/code-format.template.md`
-- `conventions/figure-format.template.md` (when producing figures or tables)
+- `conventions/code-format.md`
+- `conventions/figure-format.md` (when producing figures or tables)
 
 For any literature research, citations, or source handling:
 - `conventions/research.md`
@@ -300,6 +300,6 @@ This skill orchestrates:
 It reads the `SKILL.md` of each component skill as needed to understand phase requirements and outputs.
 
 It also references:
-- `conventions/code-format.template.md`: for code conventions (passed through to implementation and review)
-- `conventions/figure-format.template.md`: for figure conventions
+- `conventions/code-format.md`: for code conventions (passed through to implementation and review)
+- `conventions/figure-format.md`: for figure conventions
 - `conventions/research.md`: for source-handling conventions

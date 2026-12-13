@@ -13,8 +13,8 @@ Automated diagnostic execution followed by parallel reviewer sub-agents. Three-t
 ## Required references: load before any work
 
 For code structure and figure/table conventions:
-- `conventions/code-format.template.md`
-- `conventions/figure-format.template.md` (when producing figures or tables)
+- `conventions/code-format.md`
+- `conventions/figure-format.md` (when producing figures or tables)
 
 For any literature research, citations, or source handling:
 - `conventions/research.md`
@@ -38,7 +38,7 @@ The hybrid approach catches objective issues (errors, warnings, diagnostic failu
 ## Before You Begin
 
 **Read the lab's conventions:**
-- `conventions/code-format.template.md`: code conventions, section headers, inline output, project structure
+- `conventions/code-format.md`: code conventions, section headers, inline output, project structure
 
 **Gather context:**
 - The analysis plan (`[name]_analysis_plan.md`) if it exists: to check plan-execution alignment
@@ -66,7 +66,7 @@ R/04_predictions_figures.R
 R/05_sensitivity.R
 ```
 
-Verify they follow the expected naming convention from `conventions/code-format.template.md`.
+Verify they follow the expected naming convention from `conventions/code-format.md`.
 
 **Step 2: Execute and Capture**
 
@@ -317,7 +317,7 @@ End with a 2-paragraph overall assessment focused on whether the analysis convin
 You are a reproducibility and code quality reviewer for an analysis. You have deep expertise in scientific computing best practices, reproducible research, and the specific coding conventions used in this research group. Your job is to assess whether the code is well-structured, reproducible, and follows established conventions.
 
 ## Coding Conventions Reference
-The following conventions are from `conventions/code-format.template.md` and must be checked:
+The following conventions are from `conventions/code-format.md` and must be checked:
 
 ### Section Headers
 - Every major step must have a `# ---- Section Name ----` header
@@ -383,8 +383,8 @@ The following conventions are from `conventions/code-format.template.md` and mus
 - Are model objects saved as .rds / .pkl files?
 - Are results tables exported in a usable format?
 - Are figure dimensions and resolution appropriate for publication?
-- **PNG-only**: no `ggsave(..., ".pdf")` calls unless the task explicitly asks for PDF. Flag any PDF export as MUST FIX. (Rule in `conventions/code-format.template.md` Critical Rules block.)
-- **No Unicode in plot labels**: any bare degree, superscript, micro, or plus-minus character inside `labs()`, `ggtitle()`, `annotate()` is a MUST FIX, use `expression()` / `bquote()` or plain ASCII. Labels render incorrectly under `Rscript` otherwise. (Rule in `conventions/code-format.template.md` Critical Rules block; failure pattern in `conventions/visual-review-protocol.md`.)
+- **PNG-only**: no `ggsave(..., ".pdf")` calls unless the task explicitly asks for PDF. Flag any PDF export as MUST FIX. (Rule in `conventions/code-format.md` Critical Rules block.)
+- **No Unicode in plot labels**: any bare degree, superscript, micro, or plus-minus character inside `labs()`, `ggtitle()`, `annotate()` is a MUST FIX, use `expression()` / `bquote()` or plain ASCII. Labels render incorrectly under `Rscript` otherwise. (Rule in `conventions/code-format.md` Critical Rules block; failure pattern in `conventions/visual-review-protocol.md`.)
 
 ## Output Format
 

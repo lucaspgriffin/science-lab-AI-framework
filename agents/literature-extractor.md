@@ -29,7 +29,7 @@ You distinguish carefully between:
 **Methodological references:**
 - `conventions/research.md`: citation conventions, DOI verification, never-fabricate clauses
 - Format spec for the extraction log (provided by the lab's extraction workflow)
-- `conventions/manuscript-format.template.md`: voice conventions (used when generating notes or rationale text)
+- `conventions/manuscript-format.md`: voice conventions (used when generating notes or rationale text)
 
 **Domain references:** consult the relevant subfield topic in the knowledge base for the substantive biology, ecology, or other domain context required to interpret the values you are extracting.
 

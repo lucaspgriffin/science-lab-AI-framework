@@ -13,9 +13,9 @@ This is the daily working skill for reply prose. It is the counterpart to `revie
 
 ## Required references: load before any work
 
-- `conventions/voice.template.md`: base writing voice (measured confidence, no superlatives, sentence-length variation)
-- `conventions/reply-format.template.md`: reviewer-response conventions (7-class taxonomy, length conventions, push-back heuristics, cover letter structure)
-- `conventions/manuscript-format.template.md`: for any manuscript inserts paired with the reply
+- `conventions/voice.md`: base writing voice (measured confidence, no superlatives, sentence-length variation)
+- `conventions/reply-format.md`: reviewer-response conventions (7-class taxonomy, length conventions, push-back heuristics, cover letter structure)
+- `conventions/manuscript-format.md`: for any manuscript inserts paired with the reply
 - `conventions/research.md`: source-faithfulness contract; mandatory for ADD-CITE / DEFEND-with-literature comments
 
 Loading these before responding is mandatory. They define the lab's reply voice and integrity rules.
@@ -56,7 +56,7 @@ Output stays in markdown. For final tracked-changes rendering, route to `skills/
 ### Common patterns
 
 **Pattern 1: Classify and draft a single comment.**
-User pastes a reviewer comment. Classify per the 7-class taxonomy in `conventions/reply-format.template.md` (TRIVIAL, CLARIFY, ADD-CITE, DEFEND, RESTRUCTURE, NEW-ANALYSIS, JUDGEMENT). Pick the right reply length and pattern. For TRIVIAL: 1 to 4 words. For CLARIFY: 1 sentence with quoted insert. For DEFEND substantive: 1 to 3 paragraphs with literature support. Apply voice + reply-format throughout.
+User pastes a reviewer comment. Classify per the 7-class taxonomy in `conventions/reply-format.md` (TRIVIAL, CLARIFY, ADD-CITE, DEFEND, RESTRUCTURE, NEW-ANALYSIS, JUDGEMENT). Pick the right reply length and pattern. For TRIVIAL: 1 to 4 words. For CLARIFY: 1 sentence with quoted insert. For DEFEND substantive: 1 to 3 paragraphs with literature support. Apply voice + reply-format throughout.
 
 **Pattern 2: Refine an existing reply.**
 User points at a reply and asks for improvement. Diagnostic checks: length matches class? Tone non-adversarial on DEFEND? Quoted insert present on CLARIFY? Cross-reference resolved? First-person plural? No filler thanks on trivial replies? No apology? Apply targeted edits.
@@ -65,13 +65,13 @@ User points at a reply and asks for improvement. Diagnostic checks: length match
 User wants to strengthen a substantive defense with a citation. Apply `conventions/research.md` rules: verify existence, check claim alignment, no hallucinations. Insert the citation naturally per the DEFEND substantive pattern. If multiple citations needed or full literature synthesis required, hand off to `skills/workflows/paper-research/SKILL.md`.
 
 **Pattern 4: Manuscript insert paired with a reply.**
-User has a CLARIFY or ADD-CITE comment that needs new manuscript text. Draft the insert in markdown using the `~~delete~~ ++insert++ [R#-C#: tag]` markup convention. Apply manuscript-format voice (passive in Methods, etc.). Quote the insert in the reply per `conventions/reply-format.template.md` "Quote What You Inserted" pattern.
+User has a CLARIFY or ADD-CITE comment that needs new manuscript text. Draft the insert in markdown using the `~~delete~~ ++insert++ [R#-C#: tag]` markup convention. Apply manuscript-format voice (passive in Methods, etc.). Quote the insert in the reply per `conventions/reply-format.md` "Quote What You Inserted" pattern.
 
 **Pattern 5: Push-back framing.**
-User wants to DEFEND but the original draft sounds adversarial or thin. Apply `conventions/reply-format.template.md` "Tone for substantive defenses": acknowledge the concern first, ground in data or literature, note what *did* change, frame disagreement as interpretation rather than calling the reviewer wrong.
+User wants to DEFEND but the original draft sounds adversarial or thin. Apply `conventions/reply-format.md` "Tone for substantive defenses": acknowledge the concern first, ground in data or literature, note what *did* change, frame disagreement as interpretation rather than calling the reviewer wrong.
 
 **Pattern 6: Cover letter.**
-User needs the editor letter at the top of the reply doc. Use the standard or executive-summary pattern from `conventions/reply-format.template.md` depending on whether the editor flagged overarching concerns.
+User needs the editor letter at the top of the reply doc. Use the standard or executive-summary pattern from `conventions/reply-format.md` depending on whether the editor flagged overarching concerns.
 
 ---
 
@@ -93,7 +93,7 @@ When handing off, surface the existing markdown so the next skill picks up where
 ## Output Conventions
 
 - Default output is markdown
-- Replies use the `R#-C#: ... / REPLY: ...` block format from `conventions/reply-format.template.md`
+- Replies use the `R#-C#: ... / REPLY: ...` block format from `conventions/reply-format.md`
 - Manuscript inserts use `~~delete~~ ++insert++ [R#-C#: tag]` markup so they can be rendered as tracked changes later
 - Always cite specific conventions when explaining edits (e.g., "shortened per reply-format TRIVIAL length convention", "added literature support per DEFEND substantive pattern")
 - For ADD-CITE or DEFEND with literature, surface verification status: "citation verified against [source]" or "citation needs verification"
@@ -111,7 +111,7 @@ Before returning a reply to the user:
 5. **First-person plural** throughout ("We added...", never "I" or "the authors").
 6. **Past tense for completed changes** ("We have added..." not "We will add...").
 7. **Citations verified** per `conventions/research.md`. Flag any unverified.
-8. **Manuscript inserts on-voice** per `conventions/manuscript-format.template.md` (passive in Methods, hedging calibration on interpretations).
-9. **Sentence length varied** per `conventions/voice.template.md`.
+8. **Manuscript inserts on-voice** per `conventions/manuscript-format.md` (passive in Methods, hedging calibration on interpretations).
+9. **Sentence length varied** per `conventions/voice.md`.
 
 If a check fails, fix it before returning. Reply voice slips compound across a long response document, so catching them at the single-reply level matters.

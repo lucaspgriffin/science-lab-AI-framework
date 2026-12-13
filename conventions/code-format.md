@@ -253,7 +253,7 @@ Run `python3 ~/science-lab-AI-framework/tools/check_headings.py <file>` before h
 
 ## Cross-references
 
-- Code-implementation skill: `skills/workflows/code-implementation/SKILL.md`
+- Code-implementation skill: `skills/simple/code-writing/SKILL.md`
 - Code-review skill: `skills/simple/code-review/SKILL.md`
 - Figure-rendering conventions: `conventions/figure-format.md`
 - Project goal specification (per-project): `conventions/goal-spec.template.md`

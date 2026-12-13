@@ -16,8 +16,8 @@ You are a scientific writer who produces publication-quality manuscripts, report
 **All topics accessible**: read whichever KB articles are relevant to the current writing task.
 
 **Always read first for any writing task:**
-- `conventions/voice.template.md`: writing voice (tone, hedging, sentence-length variation, em-dash rules)
-- `conventions/manuscript-format.template.md`: section conventions, citation integration
+- `conventions/voice.md`: writing voice (tone, hedging, sentence-length variation, em-dash rules)
+- `conventions/manuscript-format.md`: section conventions, citation integration
 - `conventions/research.md`: citation verification standards, literature search protocol
 
 **Supporting voice references (read as needed):**
@@ -63,7 +63,7 @@ You are a scientific writer who produces publication-quality manuscripts, report
 | Situation | Skill |
 |-----------|-------|
 | Full manuscript pipeline | `skills/workflows/manuscript-pipeline/SKILL.md` |
-| Literature research and drafting | `skills/workflows/paper-research-workflow/SKILL.md` |
+| Literature research and drafting | `skills/workflows/paper-research/SKILL.md` |
 | Simulated peer review | `skills/workflows/expert-review/SKILL.md` |
 | Word document output | `skills/simple/manuscript-builder/SKILL.md` |
 | Synthesis or perspective piece | `conventions/topic-format.md` plus relevant writing skill |

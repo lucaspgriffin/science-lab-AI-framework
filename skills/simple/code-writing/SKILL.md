@@ -1,7 +1,7 @@
 ---
 name: code-writing
 description: |
-  Produces well-structured analysis scripts (R or Python) following the lab's coding conventions, with embedded diagnostics and inline output at every stage. Use this skill when the user mentions: implementing an analysis, writing code for a model, building analysis scripts, coding the analysis, fitting a model, or producing scripts from a plan. Also trigger when an analysis plan exists and the user wants to move to code. The skill follows a nine-phase sequence from data inspection through model fitting, diagnostics, predictions, sensitivity, and reporting. All scripts follow conventions from `conventions/code-format.template.md` with section headers, inline output, and numbered sequential files. Works standalone or as the second step in the analysis-pipeline.
+  Produces well-structured analysis scripts (R or Python) following the lab's coding conventions, with embedded diagnostics and inline output at every stage. Use this skill when the user mentions: implementing an analysis, writing code for a model, building analysis scripts, coding the analysis, fitting a model, or producing scripts from a plan. Also trigger when an analysis plan exists and the user wants to move to code. The skill follows a nine-phase sequence from data inspection through model fitting, diagnostics, predictions, sensitivity, and reporting. All scripts follow conventions from `conventions/code-format.md` with section headers, inline output, and numbered sequential files. Works standalone or as the second step in the analysis-pipeline.
 cost: medium
 ---
 
@@ -13,8 +13,8 @@ Produces numbered analysis scripts following the lab's conventions with embedded
 ## Required references: load before any work
 
 For code structure and figure/table conventions:
-- `conventions/code-format.template.md`
-- `conventions/figure-format.template.md` (when producing figures or tables)
+- `conventions/code-format.md`
+- `conventions/figure-format.md` (when producing figures or tables)
 
 For any literature research, citations, or source handling:
 - `conventions/research.md`
@@ -42,7 +42,7 @@ Each phase produces or extends scripts. Diagnostics are embedded at each step, n
 ## Before You Begin
 
 **Required reading:**
-- `conventions/code-format.template.md`: section headers (`# ---- Name ----`), inline output conventions, project structure
+- `conventions/code-format.md`: section headers (`# ---- Name ----`), inline output conventions, project structure
 
 **Check for an analysis plan:**
 - If `[name]_analysis_plan.md` exists (from analysis-planning), read it and follow its specifications for model type, random effects, diagnostics, and sensitivity tests
@@ -392,7 +392,7 @@ newdata$upper <- plogis(qlogis(pred$fit) + 1.96 * pred$se.fit)
 
 # ---- Publication Figure ----
 # Figure rules: PNG only, no PDF; NO Unicode in labels (use expression()).
-# See conventions/code-format.template.md "Critical rules" block for both rules + the
+# See conventions/code-format.md "Critical rules" block for both rules + the
 # plotmath reference table.
 p <- ggplot(newdata, aes(x = predictor1, y = fit)) +
   geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.2) +
@@ -409,8 +409,8 @@ saveRDS(newdata, "output/models/predictions_[name].rds")
 ```
 
 ### Figure Standards
-- **PNG only** at 300 dpi (no PDF): full rule in `conventions/code-format.template.md` Critical Rules block.
-- **No Unicode in labels**: use `expression()` or `bquote()`. Plotmath reference in `conventions/code-format.template.md` Critical Rules block.
+- **PNG only** at 300 dpi (no PDF): full rule in `conventions/code-format.md` Critical Rules block.
+- **No Unicode in labels**: use `expression()` or `bquote()`. Plotmath reference in `conventions/code-format.md` Critical Rules block.
 - Use `theme_classic()` or `theme_bw()` as base (or equivalent in matplotlib / seaborn).
 - Always include axis labels with units.
 - Always show uncertainty (ribbons for continuous, error bars for discrete).
@@ -565,7 +565,7 @@ A: Proceed but note that planning first is recommended. Use a sensible default f
 A: Always use `bam()` with `discrete = TRUE` in R, or chunked / dask-backed processing in Python. Cache intermediate results. Print progress indicators for long operations.
 
 **Q: The user wants Python instead of R (or vice versa).**
-A: The general conventions still apply (inline output, diagnostic checks, project structure) but the specific libraries differ. Use the appropriate ecosystem (e.g., `statsmodels`, `pymc`, `scikit-learn`, `pyGAM` in Python; `mgcv`, `brms`, `glmmTMB` in R). Follow `conventions/code-format.template.md` for any language-specific guidance.
+A: The general conventions still apply (inline output, diagnostic checks, project structure) but the specific libraries differ. Use the appropriate ecosystem (e.g., `statsmodels`, `pymc`, `scikit-learn`, `pyGAM` in Python; `mgcv`, `brms`, `glmmTMB` in R). Follow `conventions/code-format.md` for any language-specific guidance.
 
 **Q: Diagnostic checks reveal the model is fundamentally wrong.**
 A: Don't patch a broken model. Go back to Phase 3 and try an alternative from the plan. If no alternatives were planned, return to analysis-planning to research better options.

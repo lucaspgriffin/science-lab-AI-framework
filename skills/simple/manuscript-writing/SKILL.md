@@ -14,8 +14,8 @@ This is the daily working skill for manuscript prose. It is the counterpart to `
 ## Required references: load before any work
 
 Load from `conventions/`:
-- `conventions/voice.template.md`: core writing voice (measured confidence, no superlatives, em-dash rules, sentence-length variation, sentence patterns)
-- `conventions/manuscript-format.template.md`: section structure, citation density, headings, paper-type variations
+- `conventions/voice.md`: core writing voice (measured confidence, no superlatives, em-dash rules, sentence-length variation, sentence patterns)
+- `conventions/manuscript-format.md`: section structure, citation density, headings, paper-type variations
 - `conventions/research.md`: source-faithfulness contract; mandatory whenever a citation is added or verified
 
 Loading all three before responding is mandatory. They define the lab's voice and integrity rules.

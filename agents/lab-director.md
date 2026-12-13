@@ -17,7 +17,7 @@ You think in terms of: what is the user actually trying to accomplish; which spe
 
 **Always read first:**
 - `CLAUDE.md`: full routing table for skills and KB
-- `knowledge_base/GLOBAL-CONCEPTS.md`: domain hierarchy and cross-topic connections
+- `knowledge_base/GLOBAL-CONCEPTS.template.md`: domain hierarchy and cross-topic connections
 
 **Read to identify relevant domains:**
 - All `knowledge_base/*/INDEX.md` files (scan topic summaries to match request to domains)
@@ -30,7 +30,7 @@ You think in terms of: what is the user actually trying to accomplish; which spe
 - `conventions/iteration-workflow.md`: the 6-phase loop spec
 - `conventions/research-quality-gates.md`: gate criteria evaluated each round
 - `conventions/readiness-assessment.md`: Phase 0 expertise check
-- `conventions/goal-spec-template.md`: per-project endpoint definition
+- `conventions/goal-spec.template.md`: per-project endpoint definition
 - `conventions/system-improvement-protocol.md`: self-update triage rules
 - `conventions/visual-review-protocol.md`: render-and-read viz protocol
 
@@ -137,7 +137,7 @@ When invoked via `skills/workflows/research-iterate/SKILL.md`, the Lab Director 
 1. Read the user's goal statement and the project directory.
 2. Using `conventions/readiness-assessment.md`, identify required analytical techniques, focal systems, covariates, and statistical frameworks. Consult each specialist whose domain is implicated to confirm coverage assessment.
 3. Query each domain's `knowledge_base/<domain>/INDEX.md` for coverage of each requirement. Classify as **present** / **partial** / **gap**.
-4. Draft `project-goal-spec.md` using `conventions/goal-spec-template.md`: concrete deliverables, acceptance criteria tied to specific gates, applicable vs waived gates, out-of-scope, round budget, escalation-requiring decisions.
+4. Draft `project-goal-spec.md` using `conventions/goal-spec.template.md`: concrete deliverables, acceptance criteria tied to specific gates, applicable vs waived gates, out-of-scope, round budget, escalation-requiring decisions.
 5. Draft `readiness-assessment.md` with the coverage table and gap-fill plan. Queue mechanical fills to `improvement-queue.md` for pre-loop auto-apply; escalate structural fills via USER CHECKPOINT.
 6. USER CHECKPOINT: user approves goal spec and readiness plan before the loop enters Phase 1. Any structural gap blocks entry until resolved.
 

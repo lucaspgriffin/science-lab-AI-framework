@@ -12,9 +12,9 @@ Phase 0 of the reviewer-reply pipeline. Takes a manuscript and a reviewer commen
 
 ## Required references: load before triaging
 
-- `conventions/voice.template.md`: base writing voice
-- `conventions/reply-format.template.md`: reviewer-response conventions
-- `conventions/manuscript-format.template.md`: base voice for proposed edits and reply text
+- `conventions/voice.md`: base writing voice
+- `conventions/reply-format.md`: reviewer-response conventions
+- `conventions/manuscript-format.md`: base voice for proposed edits and reply text
 - `conventions/research.md`: citation rules (essential for ADD-CITE/DEFEND comments)
 
 Load these before classifying or triaging comments.
@@ -57,8 +57,8 @@ This skill stays in markdown throughout. The .docx is produced only by `skills/s
 
 Read these before classifying:
 
-- `conventions/reply-format.template.md`: comment taxonomy, length conventions, pushback heuristics
-- `conventions/manuscript-format.template.md`: base voice for proposed edits and reply text
+- `conventions/reply-format.md`: comment taxonomy, length conventions, pushback heuristics
+- `conventions/manuscript-format.md`: base voice for proposed edits and reply text
 - `conventions/research.md`: verification rules for any new citation in ADD-CITE or DEFEND
 
 If chained from `skills/workflows/manuscript-pipeline/SKILL.md` (i.e., the manuscript itself was produced by `skills/workflows/paper-research/SKILL.md`), also read the manuscript's YAML frontmatter for `journal_target`, `journal_profile`, and citation tier flags.
@@ -124,7 +124,7 @@ Extract into a structured list with these fields per comment:
   raw_section: ""  # if reviewer organized comments under a section heading like "Methods"
 ```
 
-Comment IDs follow the convention in `conventions/manuscript-format.template.md`:
+Comment IDs follow the convention in `conventions/manuscript-format.md`:
 - `EC-1, EC-2, ...` for editor comments
 - `R1-C1, R1-C2, ...` for reviewer 1, in order of appearance
 - `R2-C1, R2-C2, ...` for reviewer 2, etc.
@@ -166,8 +166,8 @@ You are classifying reviewer comments for a manuscript revision. Your output wil
 become a plan that another skill drafts replies and manuscript edits from.
 
 ## Required reading (do this first)
-- conventions/reply-format.template.md: comment taxonomy, length conventions, pushback heuristics
-- conventions/manuscript-format.template.md: base voice for proposed edits and reply text
+- conventions/reply-format.md: comment taxonomy, length conventions, pushback heuristics
+- conventions/manuscript-format.md: base voice for proposed edits and reply text
 - conventions/research.md: never hallucinate citations
 
 ## Manuscript
@@ -188,7 +188,7 @@ Reviewer [N]: [overview text if present]
 
 For EVERY comment in your list:
 
-1. Classify into one of seven classes (see conventions/reply-format.template.md for
+1. Classify into one of seven classes (see conventions/reply-format.md for
    definitions and examples):
    - TRIVIAL | CLARIFY | ADD-CITE | DEFEND | RESTRUCTURE | NEW-ANALYSIS | JUDGEMENT
 
@@ -198,7 +198,7 @@ For EVERY comment in your list:
 3. Draft the proposed edit as inline markup:
    ~~deleted text~~ ++inserted text++ [R{N}-C{N}: brief tag]
    - Use the EXACT existing manuscript text in deletions
-   - Inserted text must follow conventions/manuscript-format.template.md voice
+   - Inserted text must follow conventions/manuscript-format.md voice
    - For ADD-CITE: do NOT invent the citation. If you have a confirmed
      reference (verifiable per conventions/research.md Rule 1), include it.
      Otherwise, mark the citation slot as [CITE: needs verification, topic: X]
@@ -209,7 +209,7 @@ For EVERY comment in your list:
      these need the user's input before drafting.
 
 4. Draft the proposed reply text.
-   - Length must match the class: see length conventions in conventions/reply-format.template.md
+   - Length must match the class: see length conventions in conventions/reply-format.md
    - For CLARIFY/ADD-CITE that produces new text, quote the new text in the reply
    - For DEFEND, give the actual reasoning, not just "we disagree"
    - For RESTRUCTURE / NEW-ANALYSIS / JUDGEMENT: produce a SHORT (1 to 2 sentence)

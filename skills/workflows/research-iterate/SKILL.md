@@ -15,8 +15,8 @@ This skill is the operational implementation of `conventions/iteration-workflow.
 ## Required references: load before any work
 
 For code structure and figure/table conventions:
-- `conventions/code-format.template.md`
-- `conventions/figure-format.template.md` (when producing figures or tables)
+- `conventions/code-format.md`
+- `conventions/figure-format.md` (when producing figures or tables)
 
 For any literature research, citations, or source handling:
 - `conventions/research.md`
@@ -268,7 +268,7 @@ Lab Director:
 3. Move entries to `.iterate/system-change-proposals.md` with appropriate status:
    - **mechanical-auto**: dispatch implementation (Science Writer for knowledge-base article; Quantitative Scientist or relevant specialist for skill-step tightening).
    - **structural-pending**: included in round's escalation set; not applied until user approves.
-4. Mechanical changes applied before Phase 1 of round N+1; dashboard picks them up on next `tools/refresh-dashboard.sh` run.
+4. Mechanical changes applied before Phase 1 of round N+1; dashboard picks them up on next `node tools/generate-state.js` run.
 5. Log all triage decisions in `.iterate/decision-log.md` under "Round N Self-Update".
 
 ### Output

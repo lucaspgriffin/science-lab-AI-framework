@@ -67,7 +67,7 @@ Promotion rule: any figure a critic cites as evidence in a critique file is auto
 
 ## Style Rules
 
-Apply these in parallel with the five-test protocol. Specific platform conventions live in `conventions/figure-format.template.md`; the rules below are the protocol-level baseline.
+Apply these in parallel with the five-test protocol. Specific platform conventions live in `conventions/figure-format.md`; the rules below are the protocol-level baseline.
 
 - **No Unicode characters in rendered figure text**: garbled labels (for example, degree symbols rendering as `..C`) are one of the most common silent failures in batch or non-interactive runs. Two acceptable approaches, in preference order:
   1. **Plotmath expressions** (preferred when supported): renders correctly across locales and looks best.
@@ -108,6 +108,6 @@ Final status: PASS / NEEDS-REVISION / BLOCKING
 
 - `conventions/research-quality-gates.md`: Visual Gate criteria
 - `conventions/iteration-workflow.md`: Phase 3 where this protocol runs
-- `conventions/figure-format.template.md`: platform-specific style rules
+- `conventions/figure-format.md`: platform-specific style rules
 - `agents/quantitative-scientist.md`: the agent that executes this protocol
 - Project CLAUDE.md files: lab-specific style rules per project
