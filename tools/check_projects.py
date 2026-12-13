@@ -9,7 +9,8 @@ Usage:
   check_projects.py                      Report on ~/github as Markdown.
   check_projects.py ROOT                 Report on another root.
   check_projects.py --since 2026-09-01   Detail only projects with a commit on or after this date.
-  check_projects.py --rule-date DATE     Style hits in files changed on or after DATE count as new.
+  check_projects.py --rule-date DATE     Style hits in files committed on or after DATE, or with
+                                         uncommitted changes, count as new and are listed by file.
                                          Older files count as backlog. Default 2026-11-25, the day
                                          the R style checker was added.
   check_projects.py --out FILE           Write the report to FILE as well as printing it.
@@ -91,12 +92,12 @@ def backup_problem(state):
 def style(folder, state, rule_date):
     """Count style hits, split into files changed since the rule date and older files."""
     files = r_files(folder)
-    recent = set()
+    committed, uncommitted = set(), set()
     if state["git"]:
         changed = git(folder, "log", f"--since={rule_date}", "--name-only", "--format=")
-        recent = {line for line in (changed or "").splitlines() if line}
+        committed = {line for line in (changed or "").splitlines() if line}
         status = git(folder, "status", "--porcelain") or ""
-        recent |= {line[3:].strip().strip('"') for line in status.splitlines()}
+        uncommitted = {line[3:].strip().strip('"') for line in status.splitlines()}
     new, backlog = [], collections.Counter()
     for path in files:
         try:
@@ -107,8 +108,8 @@ def style(folder, state, rule_date):
             continue
         rel = str(path.relative_to(folder))
         labels = collections.Counter(label for _, label, _ in found)
-        if rel in recent:
-            new.append({"file": rel, "rules": dict(labels)})
+        if rel in committed or rel in uncommitted:
+            new.append({"file": rel, "rules": dict(labels), "uncommitted": rel in uncommitted})
         else:
             backlog.update(labels)
     return {"r_files": len(files), "new": new, "backlog": dict(backlog)}
@@ -162,8 +163,12 @@ def report(projects, since, rule_date):
         f"| R projects with a README | {sum(p['readme'] for p in r_projects)} of {len(r_projects)} |",
         f"| Projects with raw data and a manifest | "
         f"{sum(p['manifest'] for p in projects if p['raw_data'])} of {sum(p['raw_data'] for p in projects)} |",
-        f"| Style hits in files changed since {rule_date} | {sum(sum(i['rules'].values()) for _, i in new_hits)} "
-        f"in {len(new_hits)} files |",
+        f"| Style hits in files committed since {rule_date} | "
+        f"{sum(sum(i['rules'].values()) for _, i in new_hits if not i['uncommitted'])} "
+        f"in {sum(1 for _, i in new_hits if not i['uncommitted'])} files |",
+        f"| Style hits in files with uncommitted changes | "
+        f"{sum(sum(i['rules'].values()) for _, i in new_hits if i['uncommitted'])} "
+        f"in {sum(1 for _, i in new_hits if i['uncommitted'])} files |",
         f"| Style hits in older files | {sum(backlog.values())} |", "",
         "## Backup", "",
     ]
@@ -182,10 +187,11 @@ def report(projects, since, rule_date):
                      f"{sum(sum(i['rules'].values()) for i in p['new'])} | {sum(p['backlog'].values())} |")
     lines += ["", "## New style hits", ""]
     if new_hits:
-        lines += ["| Project | File | Rules |", "|---|---|---|"]
-        for name, item in new_hits:
+        lines += ["| Project | File | State | Rules |", "|---|---|---|---|"]
+        for name, item in sorted(new_hits, key=lambda pair: (pair[1]["uncommitted"], pair[0])):
             rules = ", ".join(f"{label} {count}" for label, count in sorted(item["rules"].items()))
-            lines.append(f"| {name} | {item['file']} | {rules} |")
+            where = "uncommitted" if item["uncommitted"] else "committed"
+            lines.append(f"| {name} | {item['file']} | {where} | {rules} |")
     else:
         lines.append(f"No file changed since {rule_date} breaks a style rule.")
     lines += ["", "## Older hits", ""]

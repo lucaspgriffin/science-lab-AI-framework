@@ -81,6 +81,12 @@ class ProjectHealth(unittest.TestCase):
         self.assertEqual(old["new"], [])
         self.assertEqual(old["backlog"], {"setwd()": 1})
 
+    def test_uncommitted_edits_are_marked(self):
+        folder = make_project(self.root, "code", {"scripts/a.R": "x <- 1\n"})
+        (folder / "scripts" / "a.R").write_text('setwd("x")\n')
+        item = by_name(self.root, "--rule-date", "2037-01-01")["code"]["new"][0]
+        self.assertTrue(item["uncommitted"])
+
     def test_archived_code_is_skipped(self):
         make_project(self.root, "code", {"archive/old.R": 'setwd("x")\n', "scripts/a.R": "x <- 1\n"})
         self.assertEqual(by_name(self.root)["code"]["r_files"], 1)
