@@ -168,7 +168,7 @@ It also writes a **run-level summary** at the end of the validation pass (also a
 | Active validation work | The lab's extraction skill in `skills/workflows/` (Quality Gate protocol) |
 | Source-tier reference | The lab's discovery skill in `skills/workflows/` (Phase B output formats: knowing the tier informs validation method) |
 | Cross-run lessons | The lab's global lessons file |
-| Manuscript citation auditing (cross-skill) | `conventions/manuscript-format.template.md` when invoked outside an extraction workflow for verifying manuscript references |
+| Manuscript citation auditing (cross-skill) | `conventions/manuscript-format.md` when invoked outside an extraction workflow for verifying manuscript references |
 
 ## Consulting Protocol
 

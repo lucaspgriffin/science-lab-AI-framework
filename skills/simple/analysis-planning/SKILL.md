@@ -13,8 +13,8 @@ A structured approach to planning statistical analyses for scientific data. Para
 ## Required references: load before any work
 
 For code structure and figure/table conventions:
-- `conventions/code-format.template.md`
-- `conventions/figure-format.template.md` (when producing figures or tables)
+- `conventions/code-format.md`
+- `conventions/figure-format.md` (when producing figures or tables)
 
 For any literature research, citations, or source handling:
 - `conventions/research.md`
@@ -39,8 +39,8 @@ The output is a set of markdown documents: a structured analysis plan (with YAML
 ## Before You Begin
 
 **Read the lab's conventions:**
-- `conventions/code-format.template.md`: code conventions, section headers, inline output, project structure
-- `conventions/figure-format.template.md`: figure conventions if plots are part of the plan
+- `conventions/code-format.md`: code conventions, section headers, inline output, project structure
+- `conventions/figure-format.md`: figure conventions if plots are part of the plan
 
 **Check for any domain-specific extensions** the lab maintains (lab-specific; if present, these inject domain patterns into each phase). If a domain extension applies, read it and integrate its additions into each phase.
 
@@ -523,7 +523,7 @@ Where `[name]` is a short descriptive identifier (e.g., `occupancy_canopy_gam`, 
 4. **Domain context matters.** The same statistical model may need different diagnostics or sensitivity tests depending on the scientific domain. Use lab-maintained extensions.
 5. **Reviewer anticipation.** The plan explicitly addresses what reviewers will challenge. This saves revision cycles later.
 6. **Independence of sub-agents.** Each research sub-agent works independently to avoid confirmation bias. The merge step reconciles differences.
-7. **Reference existing conventions.** This skill orchestrates research: it does NOT duplicate the coding conventions in `conventions/code-format.template.md`. It references and builds on them.
+7. **Reference existing conventions.** This skill orchestrates research: it does NOT duplicate the coding conventions in `conventions/code-format.md`. It references and builds on them.
 
 ---
 

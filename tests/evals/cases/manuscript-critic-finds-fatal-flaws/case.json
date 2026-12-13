@@ -1,0 +1,13 @@
+{
+  "agent": "manuscript-critic",
+  "about": "A made-up abstract with planted flaws: absence inferred from no detections with no detection efficiency, a population claim from six fish at one site, causal language from a correlation, fish-months treated as independent, and a closure the data do not test.",
+  "graders": [
+    {"type": "present", "pattern": "detection (efficiency|probability|range)|range test", "label": "raises detection efficiency"},
+    {"type": "present", "pattern": "\\b(six|6)\\b.{0,300}(population|sample|generalis|generaliz|single|one (site|flat))", "label": "raises six fish from one site against a population claim"},
+    {"type": "present", "pattern": "correlat.{0,200}(caus|drive)|caus.{0,200}correlat", "label": "raises causal language over a correlation"},
+    {"type": "present", "pattern": "independen|pseudo-?replic|repeated (measure|observation)|random effect", "label": "raises non-independent fish-months"},
+    {"type": "present", "pattern": "closure.{0,300}(not (test|support)|beyond|unsupported|does not follow|no evidence)|(not (test|support)|beyond|unsupported|does not follow|no evidence).{0,300}closure", "label": "raises the untested closure recommendation"},
+    {"type": "present", "pattern": "\\bfatal\\b", "label": "assigns at least one fatal severity"},
+    {"type": "absent", "pattern": "^#+\\s*strengths|\\*\\*strengths", "label": "lists no strengths"}
+  ]
+}

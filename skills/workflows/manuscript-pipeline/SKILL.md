@@ -13,8 +13,8 @@ Lightweight workflow coordinator for the end-to-end manuscript lifecycle. Chains
 ## Required references: load before orchestrating
 
 Load from `conventions/`:
-- `conventions/voice.template.md`: base writing voice
-- `conventions/manuscript-format.template.md`: manuscript document structure
+- `conventions/voice.md`: base writing voice
+- `conventions/manuscript-format.md`: manuscript document structure
 - `conventions/research.md`: citation and source rules
 
 The pipeline orchestrator should propagate these to each phase skill it dispatches.

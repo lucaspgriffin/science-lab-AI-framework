@@ -12,8 +12,8 @@ Lightweight workflow coordinator for the end-to-end reviewer-reply lifecycle. Ch
 
 ## Required references: load before orchestrating
 
-- `conventions/voice.template.md`: base writing voice
-- `conventions/reply-format.template.md`: reviewer-response conventions
+- `conventions/voice.md`: base writing voice
+- `conventions/reply-format.md`: reviewer-response conventions
 
 The pipeline orchestrator should propagate these to each phase skill it dispatches.
 

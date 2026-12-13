@@ -130,7 +130,7 @@ Not all papers carry equal weight. Consider these factors:
 
 For any given claim or paragraph, the citation set should be purposeful.
 
-- **No orphan citations.** Every citation must connect to the argument. "(Smith et al. 2015)" sitting alone after a vague statement does no work. See `conventions/manuscript-format.template.md` for citation integration conventions.
+- **No orphan citations.** Every citation must connect to the argument. "(Smith et al. 2015)" sitting alone after a vague statement does no work. See `conventions/manuscript-format.md` for citation integration conventions.
 - **No citation dumps.** "(refs 1 to 15)" after a general statement signals lazy scholarship. If 15 papers genuinely support the claim, select the three to five most relevant and specific ones.
 - **Diverse research groups.** Don't cite only one lab's work to support a claim (unless they're genuinely the only group that has studied it). Show breadth of evidence.
 - **Include self-citations naturally.** The user's prior work is often directly relevant. Include it alongside others where appropriate. Don't over-emphasize or avoid.
@@ -165,7 +165,7 @@ When searching for literature to support a claim:
 
 ### Rule M7: Match citation style to section
 
-Different sections of a paper call for different citation approaches (see also `conventions/manuscript-format.template.md`):
+Different sections of a paper call for different citation approaches (see also `conventions/manuscript-format.md`):
 
 - **Introduction:** High density. Foundational and recent. Woven into narrative. Citations build the argument for why the work matters
 - **Methods:** Moderate. Cite protocols, software, prior methodological papers. Self-citation for established methods is appropriate
@@ -243,6 +243,6 @@ These rules apply to any task that produces claims, summaries, or analyses, not 
 
 ## Cross-references
 
-- For citation integration in manuscripts, see `conventions/manuscript-format.template.md`
-- For reviewer-reply citation handling (ADD-CITE, DEFEND with literature), see `conventions/reply-format.template.md`
+- For citation integration in manuscripts, see `conventions/manuscript-format.md`
+- For reviewer-reply citation handling (ADD-CITE, DEFEND with literature), see `conventions/reply-format.md`
 - For knowledge-base ingestion source-faithfulness, see `knowledge_base/SKILL.md`

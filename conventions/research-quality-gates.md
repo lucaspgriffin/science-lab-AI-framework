@@ -101,4 +101,4 @@ If the same gate fails two consecutive rounds, Lab Director escalates to USER CH
 - `conventions/iteration-workflow.md`: where these gates are evaluated
 - `conventions/visual-review-protocol.md`: Visual Gate detail
 - `conventions/goal-spec.template.md`: where applicable gates are declared per project
-- `conventions/code-format.template.md`: reproducibility expectations underlying the Analytic Gate
+- `conventions/code-format.md`: reproducibility expectations underlying the Analytic Gate

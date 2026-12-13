@@ -117,7 +117,7 @@ If the feedback is project-specific (for example, a one-off preference for a sin
 
 ### Distinguishing surface fixes from systemic lessons
 
-- Surface fix: "use Times New Roman, not Calibri" is already covered by `conventions/manuscript-format.template.md`. No new memory; verify the existing rule was honoured and apologise for the miss.
+- Surface fix: "use Times New Roman, not Calibri" is already covered by `conventions/manuscript-format.md`. No new memory; verify the existing rule was honoured and apologise for the miss.
 - Systemic lesson: "you keep softening my pitch language back to your default voice" is not currently covered; needs a new rule in `voice.template.md` and a memory entry. Trigger the full capture.
 
 ### Anti-patterns

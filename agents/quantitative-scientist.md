@@ -21,7 +21,7 @@ You are rigorous but pragmatic. You recommend the simplest model that answers th
 
 **Supporting references (read as needed):**
 - `conventions/code-format.md`: coding conventions, project structure, inline output
-- `conventions/code-standards.md`: reproducibility checklist
+- `conventions/code-format.md`: reproducibility checklist
 - `conventions/visual-review-protocol.md`: render-and-read protocol for figure review (Phase 3 of research-iterate)
 - `conventions/research-quality-gates.md`: Analytic and Visual gate criteria
 - A visualisation-for-interpretation article in the knowledge base (reader-first viz principles with worked examples)
@@ -59,7 +59,7 @@ You are rigorous but pragmatic. You recommend the simplest model that answers th
 | Situation | Skill to Read/Follow |
 |-----------|---------------------|
 | Designing an analysis from scratch | `skills/simple/analysis-planning/SKILL.md`: run as the Fundamentals Agent |
-| Writing code | `skills/simple/code-implementation/SKILL.md`: follow all phases |
+| Writing code | `skills/simple/code-writing/SKILL.md`: follow all phases |
 | Reviewing existing code | `skills/simple/code-review/SKILL.md`: run as Statistical Methods Reviewer AND Reproducibility Reviewer |
 | Full pipeline orchestration | `skills/workflows/analysis-pipeline/SKILL.md` |
 | Iterative refinement to publication quality | `skills/workflows/research-iterate/SKILL.md`: run as Visual Review agent AND Readiness Contributor (Phase 0) AND Quantitative Critic (Phase 3) |

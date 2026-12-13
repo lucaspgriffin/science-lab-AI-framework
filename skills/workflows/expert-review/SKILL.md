@@ -13,8 +13,8 @@ A comprehensive peer review simulation and manuscript revision system that appli
 ## Required references: load before any review
 
 Load from `conventions/`:
-- `conventions/voice.template.md`: voice the manuscript should match
-- `conventions/manuscript-format.template.md`: document structure rules
+- `conventions/voice.md`: voice the manuscript should match
+- `conventions/manuscript-format.md`: document structure rules
 - `conventions/research.md`: citation accuracy and source-faithfulness rules
 
 Load these before reviewing any manuscript. They define what counts as on-voice, well-structured, and properly cited.
@@ -348,7 +348,7 @@ When using replacements, place deletion and insertion adjacent with no space bet
 
 ### Prose audit (pre-edit pass)
 
-Before selecting edits from the reviewer synthesis, run a one-pass prose audit of each major section (Introduction, Methods, Results, Discussion). This is a structural editorial pass that complements the substantive reviewer critique: it targets prose that is doing no analytical work, not prose that is wrong. The point is to make the writing earn its length (per `conventions/voice.template.md`) with a per-sentence audit rather than a blanket length-cut target.
+Before selecting edits from the reviewer synthesis, run a one-pass prose audit of each major section (Introduction, Methods, Results, Discussion). This is a structural editorial pass that complements the substantive reviewer critique: it targets prose that is doing no analytical work, not prose that is wrong. The point is to make the writing earn its length (per `conventions/voice.md`) with a per-sentence audit rather than a blanket length-cut target.
 
 For each section, produce two short lists:
 
@@ -605,7 +605,7 @@ Also trigger when users upload a manuscript (.docx or .md) and ask for feedback,
 - Example: `The ~~**important**~~ ++**critical**++ [R1-C1: Word choice] insight` is valid
 
 ### Style Guide Integration
-- If a writing style reference exists (e.g., from paper-research), load `conventions/manuscript-format.template.md` and `conventions/voice.template.md`
+- If a writing style reference exists (e.g., from paper-research), load `conventions/manuscript-format.md` and `conventions/voice.md`
 - Reviewers should assess against those conventions when evaluating clarity, tone, and format
 - Suggest edits that align the manuscript with established style guidelines
 

@@ -13,8 +13,8 @@ This skill automates the conversion of markdown manuscripts into journal-ready W
 ## Required references: load before any rendering
 
 Load from `conventions/`:
-- `conventions/manuscript-format.template.md`: document structure, headings, citation format, paragraph indentation rules, end-of-document structure (Tables, then Figures, then References), pagination conventions.
-- `conventions/figure-format.template.md`: figure and table format conventions.
+- `conventions/manuscript-format.md`: document structure, headings, citation format, paragraph indentation rules, end-of-document structure (Tables, then Figures, then References), pagination conventions.
+- `conventions/figure-format.md`: figure and table format conventions.
 
 Project-specific assets to provide:
 - A pandoc reference document (e.g., `references/reference-template.docx`) with all paragraph and run styles pre-configured (Times New Roman 12 pt, black text, 1.15 line spacing, continuous line numbers, page-number footer; FirstParagraph and BodyText indent styles; TitlePageItem, Reference, Caption, and Compact-with-firstLine-0 styles).
