@@ -26,6 +26,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -34,7 +35,26 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 CASES = HERE / "cases"
-CLAUDE = os.environ.get("CLAUDE_BIN", "claude")
+# Places Claude Code is installed when it is not on the PATH a plain terminal sees.
+CLAUDE_PLACES = ["~/.local/bin/claude", "~/.claude/local/claude", "/opt/homebrew/bin/claude", "/usr/local/bin/claude"]
+
+
+def find_claude():
+    """Return the claude command to run, or None when it cannot be found."""
+    named = os.environ.get("CLAUDE_BIN")
+    if named:
+        return named
+    on_path = shutil.which("claude")
+    if on_path:
+        return on_path
+    for place in CLAUDE_PLACES:
+        full = os.path.expanduser(place)
+        if os.access(full, os.X_OK):
+            return full
+    return None
+
+
+CLAUDE = find_claude()
 TIMEOUT = int(os.environ.get("EVAL_TIMEOUT", "900"))
 
 
@@ -110,6 +130,11 @@ def run_case(case_dir, runs):
 
 
 def main(argv):
+    if not CLAUDE:
+        print("Claude Code was not found. Looked on the PATH and in: " + ", ".join(CLAUDE_PLACES) + ".\n"
+              "Find it with `which claude` in a terminal where claude works, then run:\n"
+              "  CLAUDE_BIN=/full/path/to/claude python3 tests/evals/run_evals.py")
+        return 2
     runs = int(argv[argv.index("--runs") + 1]) if "--runs" in argv else 1
     wanted = argv[argv.index("--case") + 1] if "--case" in argv else ""
     cases = sorted(d for d in CASES.iterdir() if (d / "case.json").exists() and wanted in d.name)
