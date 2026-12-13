@@ -69,6 +69,25 @@ class Runner(unittest.TestCase):
                               env=dict(os.environ, CLAUDE_BIN=str(script)), timeout=120)
         self.assertEqual(proc.returncode, 1, proc.stdout)
 
+    def test_missing_claude_gives_a_plain_message(self):
+        empty = tempfile.mkdtemp()
+        env = {"PATH": empty, "HOME": empty}
+        proc = subprocess.run([sys.executable, str(RUNNER)], capture_output=True, text=True, env=env, timeout=60)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("Claude Code was not found", proc.stdout)
+        self.assertNotIn("Traceback", proc.stderr)
+
+    def test_finds_claude_in_home_folder(self):
+        home = Path(tempfile.mkdtemp())
+        place = home / ".local" / "bin"
+        place.mkdir(parents=True)
+        shutil_copy = Path(fake_claude(GOOD))
+        (place / "claude").write_text(shutil_copy.read_text())
+        (place / "claude").chmod(0o755)
+        env = {"PATH": "/usr/bin:/bin", "HOME": str(home)}
+        proc = subprocess.run([sys.executable, str(RUNNER), "--case", "polish-is"], capture_output=True, text=True, env=env, timeout=120)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
     def test_every_case_is_well_formed(self):
         for case in sorted(CASES.iterdir()):
             with self.subTest(case=case.name):
